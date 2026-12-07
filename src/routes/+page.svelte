@@ -46,13 +46,15 @@
 	});
 </script>
 
-<main class="mx-auto h-full max-w-2xl border bg-white p-6">
+<!-- <main class="mx-auto h-full max-w-2xl border bg-white p-6"> -->
+<main class="mx-auto flex h-dvh max-w-2xl flex-col border bg-white p-6">
 	<div class="mt-6 text-center">
 		<h1 class="mb-4 text-3xl font-bold text-blue-500">WQ-AI ChatBot</h1>
 	</div>
 
 	<div class="mb-4 h-[85%] overflow-y-auto border-b pb-4" bind:this={messageContainer}>
-		<ul class="space-y-4">
+		<ul class="min-h-0 flex-1 space-y-4 overflow-y-auto">
+			<!-- <ul class="min-h-0 flex-1 space-y-4 overflow-y-auto"> -->
 			{#each chat.messages as message (message.id)}
 				<div class="flex items-end {message.role === 'user' ? 'flex-row-reverse' : ''}">
 					<div
