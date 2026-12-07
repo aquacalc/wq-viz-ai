@@ -40,33 +40,3 @@ export const POST: RequestHandler = async ({ request }: Parameters<RequestHandle
 		});
 	}
 };
-
-// import { GROQ_API_KEY } from '$app/env/private';
-// import { groq } from '@ai-sdk/groq';
-// import { streamText } from 'ai';
-// import type { RequestHandler } from './$types';
-
-// // Log the API key for debugging (remove in production)
-// console.log('GROQ_API_KEY loaded:', !!GROQ_API_KEY);
-
-// export const POST: RequestHandler = async ({ request }) => {
-// 	try {
-// 		const { messages } = await request.json();
-
-// 		const result = streamText({
-// 			model: groq('llama-3.3-70b-versatile'),
-// 			messages
-// 		});
-
-// 		console.log('Streaming result:', result); // Log the result for debugging
-
-// 		return result.toDataStreamResponse();
-// 		// return result.toDataStreamResponse();
-// 	} catch (error) {
-// 		console.error('Error in chat API:', error);
-// 		return new Response(JSON.stringify({ error: 'Failed to process request' }), {
-// 			status: 500,
-// 			headers: { 'Content-Type': 'application/json' }
-// 		});
-// 	}
-// };
